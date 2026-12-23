@@ -1,0 +1,6 @@
+# Built by build.bat
+/CORE.exe
+/WebView2Loader.dll
+/target/
+/ui/dist/
+node_modules/

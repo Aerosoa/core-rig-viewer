@@ -1,0 +1,421 @@
+@import "tailwindcss";
+
+/* Inter is open source and bundled: nothing is downloaded. */
+@font-face {
+  font-family: "Inter";
+  src: url("@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: block;
+}
+
+/* Little room, usually because the text was enlarged */
+@custom-variant tight (@media (max-width: 759px));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant bottom (&:where([data-dock="bottom"], [data-dock="bottom"] *));
+
+@theme inline {
+  --font-sans: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-inset: var(--inset);
+  --color-pop: var(--pop);
+  --color-hair: var(--hair);
+  --color-label: var(--label);
+  --color-label2: var(--label2);
+  --color-label3: var(--label3);
+  --color-fill: var(--fill);
+  --color-fill2: var(--fill2);
+  --color-control: var(--control);
+  --color-control-hover: var(--control-hover);
+  --color-thumb: var(--thumb);
+  --color-solid: var(--solid);
+  --color-accent: var(--accent);
+  --color-green: var(--green);
+  --color-orange: var(--orange);
+  --color-red: var(--red);
+  --color-accent-ink: var(--accent-ink);
+  --color-green-ink: var(--green-ink);
+  --color-orange-ink: var(--orange-ink);
+  --color-red-ink: var(--red-ink);
+  --shadow-card: var(--card-shadow);
+  --shadow-pop: var(--pop-shadow);
+  --shadow-control: var(--control-shadow);
+  --shadow-thumb: 0 0 0 0.5px rgb(0 0 0 / 0.05), 0 1px 3px rgb(0 0 0 / 0.16);
+  --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: linear(0, 0.013 1.1%, 0.05 2.3%, 0.19 5%, 0.56 11.2%, 0.72 14.6%, 0.85 18.3%, 0.94 22.4%, 1.002 27.3%, 1.027 32.6%, 1.03 38.4%, 1.008 56%, 0.998 74%, 1);
+  --text-2xs: 11px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f4f4f7;
+  --card: #ffffff;
+  --inset: #f4f4f7;
+  --pop: rgb(252 252 254 / 0.92);
+  --hair: rgb(16 16 26 / 0.09);
+  --label: #1c1c20;
+  --label2: #62626a;
+  --label3: #73737b;
+  --fill: rgb(116 116 132 / 0.12);
+  --fill2: rgb(116 116 132 / 0.22);
+  --accent: #1273eb;
+  --accent-ink: #0b5cc4;
+  --solid: #0d68dc;
+  --green: #25a94d;
+  --orange: #dc7a00;
+  --red: #e5372f;
+  --green-ink: #1b7335;
+  --orange-ink: #974c00;
+  --red-ink: #bd1f1a;
+  /* Chart colors. Checked for every kind of color vision, all pairs, in both themes. */
+  --seg-1: #1273eb;
+  --seg-2: #229c9c;
+  --seg-3: #83297e;
+  --on-1: #ffffff;
+  --on-2: #0b1416;
+  --on-3: #ffffff;
+  --sidebar: rgb(243 243 247 / 0.62);
+  --sidebar-solid: linear-gradient(180deg, #eceef4, #e8e9f0);
+  --thumb: #ffffff;
+  --control: #ffffff;
+  --control-hover: #f8f8fb;
+  --control-shadow: 0 0 0 0.5px rgb(16 16 26 / 0.15), 0 1px 1.5px rgb(16 16 26 / 0.1);
+  --card-shadow: 0 0 0 0.5px rgb(16 16 26 / 0.08), 0 1px 2px rgb(16 16 26 / 0.04), 0 6px 20px -8px rgb(16 16 26 / 0.07);
+  --pop-shadow: 0 0 0 0.5px rgb(16 16 26 / 0.14), 0 12px 40px -6px rgb(16 16 26 / 0.25);
+  --rig-case: #e2e3e9;
+  --rig-line: rgb(16 16 26 / 0.2);
+  --rig-inside: #26272d;
+  --rig-board: #3a3c45;
+  --rig-part: #5b5e69;
+  --rig-lit: #3f97ff;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1b1b1d;
+  --card: #28282b;
+  --inset: #1f1f22;
+  --pop: rgb(44 44 48 / 0.9);
+  --hair: rgb(236 236 255 / 0.095);
+  --label: #f4f4f7;
+  --label2: #afafb6;
+  --label3: #94949c;
+  --fill: rgb(120 120 134 / 0.25);
+  --fill2: rgb(120 120 134 / 0.42);
+  --accent: #3b93ff;
+  --accent-ink: #6db2ff;
+  --solid: #0d68dc;
+  --green: #33cf5f;
+  --orange: #ffa31f;
+  --red: #ff5147;
+  --green-ink: #5fdf83;
+  --orange-ink: #ffbc5c;
+  --red-ink: #ff8a82;
+  --seg-1: #3b93ff;
+  --seg-2: #1dafa2;
+  --seg-3: #bb44b4;
+  --on-1: #0b1016;
+  --on-2: #0b1016;
+  --on-3: #ffffff;
+  --sidebar: rgb(32 32 36 / 0.6);
+  --sidebar-solid: linear-gradient(180deg, #28282c, #232327);
+  --thumb: #636369;
+  --control: #47474c;
+  --control-hover: #515157;
+  --control-shadow: 0 0 0 0.5px rgb(236 236 255 / 0.08), 0 1px 2px rgb(0 0 0 / 0.35);
+  --card-shadow: 0 0 0 0.5px rgb(236 236 255 / 0.1), 0 1px 2px rgb(0 0 0 / 0.2);
+  --pop-shadow: 0 0 0 0.5px rgb(236 236 255 / 0.17), 0 16px 48px -6px rgb(0 0 0 / 0.65);
+  --rig-case: #46474d;
+  --rig-line: rgb(236 236 255 / 0.18);
+  --rig-inside: #131316;
+  --rig-board: #2a2b31;
+  --rig-part: #53555f;
+  --rig-lit: #3b93ff;
+}
+
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    border-color: var(--hair);
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+    background: transparent;
+    overflow: hidden;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--label);
+    font-optical-sizing: auto;
+    letter-spacing: -0.003em;
+    cursor: default;
+    user-select: none;
+  }
+  button,
+  input {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+  }
+  button {
+    cursor: default;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  :focus {
+    outline: none;
+  }
+  :focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    outline-offset: 1px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 28%, transparent);
+  }
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-thumb {
+    border-radius: 8px;
+    border: 3px solid transparent;
+    background: var(--fill2) padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--label3) padding-box;
+  }
+}
+
+.under-bar::-webkit-scrollbar-track {
+  margin-top: 52px;
+}
+
+/* The frosted sidebar. Windows blurs the desktop behind it. Without that, a soft gradient. */
+.sidebar {
+  background: var(--sidebar-solid);
+}
+[data-frosted="true"] .sidebar {
+  background: var(--sidebar);
+  backdrop-filter: blur(30px) saturate(1.6);
+}
+/* On a layer of its own, because a menu inside a blurred element cannot blur the page itself. */
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: blur(24px) saturate(1.8);
+}
+.pop {
+  background: var(--pop);
+  backdrop-filter: blur(36px) saturate(1.8);
+  box-shadow: var(--pop-shadow);
+}
+/* The engine covers the bar with little windows that drag, leaves out what must not, and places them all
+   again whenever something there moves. So these areas are few, still and as tall as the bar, except for
+   its top 4 px, where the engine resizes the window. */
+.drag {
+  app-region: drag;
+}
+.no-drag {
+  app-region: no-drag;
+}
+.in-bar {
+  align-self: flex-start;
+  align-items: center;
+  height: 48px;
+  margin-top: 4px;
+  padding-bottom: 4px;
+}
+/* What the drawn screens show. */
+.screen {
+  background:
+    radial-gradient(90% 120% at 100% 0%, #55b9f5 0%, transparent 60%),
+    radial-gradient(100% 120% at 0% 100%, #2a45b8 0%, transparent 62%),
+    #1f6fdc;
+}
+[data-theme="dark"] .screen {
+  background:
+    radial-gradient(90% 120% at 100% 0%, #2a7db4 0%, transparent 60%),
+    radial-gradient(100% 120% at 0% 100%, #1d2f86 0%, transparent 62%),
+    #164f9f;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.text {
+  user-select: text;
+  cursor: text;
+}
+
+/* Motion: quick, springy, and gone when someone asks for less of it. */
+@keyframes page {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes flash {
+  0%,
+  55% {
+    background: color-mix(in srgb, var(--accent) 20%, transparent);
+  }
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.a-page {
+  animation: page 0.42s var(--ease-out);
+}
+.a-pop {
+  animation: pop 0.26s var(--ease-spring);
+}
+.a-rise {
+  animation: rise 0.45s var(--ease-spring);
+}
+.a-fade {
+  animation: fade 0.22s ease-out;
+}
+.a-flash {
+  animation: flash 1.9s ease-out;
+}
+.a-wait {
+  animation: breathe 1.5s ease-in-out infinite;
+}
+.a-turn {
+  animation: turn 0.9s linear infinite;
+}
+/* Sheets, the guide and the palette. `allow-discrete` lets them leave as smoothly as they arrive. */
+dialog {
+  background: transparent;
+  color: inherit;
+  opacity: 0;
+  transition: opacity 0.2s ease-out, transform 0.36s var(--ease-out), display 0.3s allow-discrete, overlay 0.3s allow-discrete;
+}
+dialog::backdrop {
+  background: transparent;
+  transition: background 0.25s, display 0.3s allow-discrete, overlay 0.3s allow-discrete;
+}
+dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+dialog[open]::backdrop {
+  background: rgb(0 0 0 / 0.24);
+}
+/* Nothing behind an open dialog drags the window, so each one brings its own title bar. */
+dialog > .drag {
+  position: fixed;
+  inset: 0 0 auto 93px;
+  height: 52px;
+}
+dialog[data-kind="sheet"] {
+  margin: auto;
+}
+dialog[data-kind="palette"] {
+  margin: 13vh auto auto;
+}
+dialog[data-kind="side"] {
+  height: 100%;
+  max-height: none;
+  margin: 0 0 0 auto;
+  opacity: 1;
+}
+/* Where each one goes when it closes */
+dialog[data-kind="sheet"]:not([open]) {
+  transform: scale(0.94);
+}
+dialog[data-kind="palette"]:not([open]) {
+  transform: scale(0.97) translateY(-8px);
+}
+dialog[data-kind="side"]:not([open]) {
+  transform: translateX(104%);
+}
+@starting-style {
+  dialog[open]::backdrop {
+    background: transparent;
+  }
+  dialog[open][data-kind="sheet"] {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  dialog[open][data-kind="palette"] {
+    opacity: 0;
+    transform: scale(0.97) translateY(-8px);
+  }
+  dialog[open][data-kind="side"] {
+    transform: translateX(104%);
+  }
+}
+
+/* Opens and closes to the real height of its content. */
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.38s var(--ease-out);
+}
+.fold[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.fold > div {
+  overflow: hidden;
+  min-height: 0;
+  visibility: hidden;
+  transition: visibility 0.38s;
+}
+.fold[data-open="true"] > div {
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* Windows contrast themes replace our colors, so shapes that rely on fills need an outline. */
+@media (forced-colors: active) {
+  .meter,
+  .cell {
+    outline: 1px solid CanvasText;
+    forced-color-adjust: none;
+  }
+}

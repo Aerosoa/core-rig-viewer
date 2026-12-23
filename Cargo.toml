@@ -1,0 +1,55 @@
+[package]
+name = "core-rig-viewer"
+version = "1.0.0"
+edition = "2021"
+description = "CORE: a local, read-only rig viewer for Windows"
+publish = false
+
+[lib]
+name = "rig"
+path = "src/lib.rs"
+
+[[bin]]
+name = "core-rig-viewer"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+regex-lite = "0.1"
+tao = "0.38"
+wry = "0.58"
+# Comes with wry. Named here to hear about it when a process of the engine ends
+webview2-com = "0.39"
+
+[dependencies.windows]
+version = "0.62"
+features = [
+  "Win32_Devices_Bluetooth", "Win32_Devices_DeviceAndDriverInstallation", "Win32_Devices_Display",
+  "Win32_Devices_FunctionDiscovery", "Win32_Devices_Properties",
+  "Win32_Foundation", "Win32_Globalization",
+  "Win32_Graphics_Direct3D", "Win32_Graphics_Direct3D12", "Win32_Graphics_Dwm", "Win32_Graphics_Dxgi",
+  "Win32_Graphics_Dxgi_Common", "Win32_Graphics_Gdi", "Win32_Graphics_OpenGL",
+  "Win32_Media_Audio", "Win32_Media_Audio_Endpoints",
+  "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis", "Win32_NetworkManagement_WiFi", "Win32_NetworkManagement_WindowsFirewall",
+  "Win32_Networking_WinSock", "Win32_Security", "Win32_Storage_FileSystem",
+  "Win32_System_Com", "Win32_System_Com_StructuredStorage", "Win32_System_Console",
+  "Win32_System_DataExchange", "Win32_System_IO", "Win32_System_LibraryLoader", "Win32_System_Memory",
+  "Win32_System_Ole", "Win32_System_Performance", "Win32_System_Power", "Win32_System_ProcessStatus",
+  "Win32_System_Registry", "Win32_System_Rpc", "Win32_System_SystemInformation", "Win32_System_Threading",
+  "Win32_System_Time", "Win32_System_Variant", "Win32_System_WindowsProgramming", "Win32_System_Wmi",
+  "Win32_UI_HiDpi", "Win32_UI_Input", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_Shell_Common",
+  "Win32_UI_Shell_PropertiesSystem", "Win32_UI_WindowsAndMessaging",
+]
+
+# Collectors are wrapped in catch_unwind, so panics must unwind, not abort.
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 4
+strip = true
+panic = "unwind"
+
+[profile.dev]
+debug = 0
+opt-level = 0
